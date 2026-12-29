@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pamiętnik terminów – przegląd, OC, dowód, dentysta</title>
+<meta name="description" content="Pilnuj domowych terminów: przegląd auta, OC, dowód, kominiarz, dentysta, gwarancje. Powiedz datę albo zrób zdjęcie. Za darmo, bez konta.">
+<meta name="theme-color" content="#f3f5f4" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#14191b" media="(prefers-color-scheme:dark)">
+<link rel="canonical" href="https://terminy.naszlastminute.pl/">
+<meta property="og:title" content="Pamiętnik terminów"><meta property="og:description" content="Przegląd auta, OC, dowód, dentysta, gwarancje. Wszystko w jednym miejscu."><meta property="og:image" content="https://terminy.naszlastminute.pl/ikona-512.png"><meta property="og:locale" content="pl_PL">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="ikona.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="ikona-180.png">
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+<header><h1>Pamiętnik terminów</h1></header>
+<main>
+<section id="t-lista">
+  <div class="kot" id="kot"><button type="button" class="kotO" id="kotO" aria-label="Porozmawiaj z Minutkiem"><picture><source media="(prefers-reduced-motion:reduce)" srcset="minutek-stoi.webp"><img src="minutek.webp" alt="" width="92" height="130"></picture></button>
+    <div class="dym"><p id="kotT" aria-live="polite">Miau!</p><form id="kotF"><input id="kotQ" autocomplete="off" enterkeyhint="send" maxlength="200" aria-label="Napisz termin" placeholder="Co i kiedy?"><button type="button" class="kol jas" id="kotA" aria-label="Zrób zdjęcie, odczytam datę"></button><button type="button" class="kol" id="kotM" aria-label="Powiedz termin"></button></form></div></div>
+  <div id="lista"></div>
+</section>
+<section id="t-mies" hidden><div id="mies"></div></section>
+<section id="t-wiec" hidden>
+  <h2 class="samo">Więcej</h2>
+  <div class="karta"><h3>Przypomnienia</h3><p class="op">Telefon przypomni o terminie, gdy dodasz go do kalendarza. Możesz dodać wszystkie naraz.</p><button class="btn cal" type="button" id="icsW">Dodaj wszystkie do kalendarza</button></div>
+  <div class="karta"><h3>Kopia danych</h3><p class="op" id="kopI"></p><div class="wiersz"><button class="btn jas" type="button" id="kopZ">Zapisz kopię</button><button class="btn jas" type="button" id="kopW">Wczytaj kopię</button></div><input type="file" id="kopP" accept="application/json,.json" hidden></div>
+  <div class="karta" id="histK"><h3>Zrobione</h3><div id="hist"></div></div>
+  <div class="karta pomoc"><h3>Pomoc</h3>
+    <details><summary>Jak dodać termin?</summary><p>Powiedz albo napisz do Minutka, na przykład „przegląd auta 14 marca” lub „odrobaczanie co 3 miesiące od 1 lutego”. Możesz też dotknąć + i wybrać z listy.</p></details>
+    <details><summary>Czy zdjęcie gdzieś trafia?</summary><p>Nie. Datę odczytuje Twój telefon, a zdjęcie nigdzie nie jest wysyłane. Przy pierwszym zdjęciu pobiera się czytnik (ok. 5 MB). Odczyt może się pomylić, więc zawsze pokazuję datę do sprawdzenia.</p></details>
+    <details><summary>Jak działa przypomnienie?</summary><p>Aplikacja sama nie zadzwoni, gdy jest zamknięta. Robi to kalendarz w telefonie. Po zmianie daty dodaj termin jeszcze raz, a stary wpis usuń z kalendarza.</p></details>
+    <details><summary>Co po zrobieniu?</summary><p>Dotknij „Zrobione”. Termin, który się powtarza, dostanie następną datę, a pozostałe trafią do „Zrobione”.</p></details>
+    <details><summary>Prywatność</summary><p>Bez konta, reklam i śledzenia. Terminy i zdjęcia są tylko w tej przeglądarce. Gdy wyczyścisz jej dane albo zmienisz telefon, znikną, dlatego rób kopię. Jeśli wybierzesz Kalendarz Google, nazwa i data trafią na Twoje konto Google. Mowę na tekst zamienia przeglądarka i może użyć do tego swojego serwera.</p><p>Aplikację prowadzi Nasz Last Minute. Kontakt: kontakt@naszlastminute.pl</p></details>
+  </div>
+</section>
+</main>
+<button class="plus" id="plus" type="button" aria-label="Dodaj termin"></button>
+<nav aria-label="Menu"><button data-t="lista" type="button">Terminy</button><button data-t="mies" type="button">Miesiąc</button><button data-t="wiec" type="button">Więcej</button></nav>
+<input type="file" id="foto" accept="image/*" hidden>
+
+<dialog id="dWyb" aria-labelledby="hWyb"><div class="gl"><h2 id="hWyb">Co mam pilnować?</h2><button class="x" data-x type="button" aria-label="Zamknij">✕</button></div><div class="tr"><button class="btn jas cal" type="button" id="wybF"></button><div id="wybL"></div></div></dialog>
+
+<dialog id="dEd" aria-labelledby="hEd"><form class="fo" id="fEd" novalidate><div class="gl"><h2 id="hEd">Nowy termin</h2><button class="x" data-x type="button" aria-label="Zamknij">✕</button></div>
+  <div class="tr"><div id="edF"></div>
+    <label>Nazwa<input id="eN" maxlength="60" autocomplete="off" placeholder="np. Przegląd auta"></label>
+    <div class="siatka"><label>Data<input id="eD" type="date"></label><label>Godzina<input id="eG" type="time"></label></div>
+    <p class="blad" id="eB" role="alert" hidden></p>
+    <fieldset><legend>Powtarzaj</legend><div class="wyb" id="eC"></div></fieldset>
+    <fieldset><legend>Przypomnij wcześniej</legend><div class="wyb" id="eP"></div></fieldset>
+    <fieldset><legend>Rodzaj</legend><div class="wyb kat" id="eK"></div></fieldset>
+    <label>Notatka<textarea id="eO" maxlength="400" rows="2" placeholder="np. numer polisy, adres, telefon"></textarea></label>
+  </div><div class="dol"><button class="btn cal" type="submit">Zapisz</button></div></form></dialog>
+
+<dialog id="dTer" aria-labelledby="hTer"><div class="gl"><h2 id="hTer"></h2><button class="x" data-x type="button" aria-label="Zamknij">✕</button></div><div class="tr" id="terB"></div></dialog>
+
+<dialog id="dKal" class="niski" aria-labelledby="hKal"><div class="gl"><h2 id="hKal">Przypomnieć w telefonie?</h2><button class="x" data-x type="button" aria-label="Zamknij">✕</button></div><div class="tr"><p class="op" id="kalO"></p><div class="stos"><a class="btn cal" id="kalG" target="_blank" rel="noopener">Kalendarz Google</a><button class="btn jas cal" id="kalI" type="button">iPhone, Samsung lub inny</button><button class="lnk" data-x type="button">Nie teraz</button></div></div></dialog>
+
+<dialog id="dZro" class="niski" aria-labelledby="hZro"><div class="gl"><h2 id="hZro">Zrobione!</h2><button class="x" data-x type="button" aria-label="Zamknij">✕</button></div><div class="tr"><p class="op" id="zroO"></p><label id="zroL">Następny termin<input type="date" id="zroD"></label><div class="stos"><button class="btn cal" id="zroT" type="button">Zapisz następny</button><button class="lnk" id="zroK" type="button">Bez następnego, zakończ</button></div></div></dialog>
+
+<dialog id="dFot" class="niski" aria-labelledby="hFot"><div class="gl"><h2 id="hFot">Data ze zdjęcia</h2><button class="x" data-x type="button" aria-label="Zamknij">✕</button></div><div class="tr"><img id="fotI" alt="Twoje zdjęcie"><div id="fotS" aria-live="polite"></div><label class="spr"><input type="checkbox" id="fotZ" checked> Zachowaj zdjęcie przy terminie</label></div></dialog>
+
+<div id="snack" role="status" hidden><span></span><button type="button">Cofnij</button></div>
+<script src="daty.js?v=2"></script><script src="ikony.js?v=2"></script><script src="app.js?v=2"></script><script src="asystent.js?v=2"></script><script src="dodaj.js?v=2" defer></script>
+</body>
+</html>
