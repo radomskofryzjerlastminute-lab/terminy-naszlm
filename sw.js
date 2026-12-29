@@ -1,5 +1,5 @@
 // Pamiętnik terminów: działanie bez internetu. Po każdej zmianie plików podbij numer wersji.
-const CACHE = 'terminy-v2';
+const CACHE = 'terminy-v3';
 // czytnik zdjęć: pobierany raz, przy pierwszym zdjęciu (zmień numer, gdy podmienisz pliki w ocr/)
 const OCR = 'terminy-ocr-1';
 const PLIKI = ['./', 'index.html', 'style.css', 'daty.js', 'ikony.js', 'app.js', 'asystent.js', 'dodaj.js', 'manifest.webmanifest', 'ikona.svg', 'ikona-192.png', 'minutek-stoi.webp', 'zilla-slab-latin-700-normal.woff2', 'zilla-slab-latin-ext-700-normal.woff2', 'figtree-latin-500-normal.woff2', 'figtree-latin-700-normal.woff2', 'figtree-latin-ext-500-normal.woff2', 'figtree-latin-ext-700-normal.woff2'];
